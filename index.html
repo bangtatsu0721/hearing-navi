@@ -150,9 +150,9 @@ const BANK=[
 {id:'now',a:'時期',q:'今のお住まいで、気に入っている点と変えたい点は何ですか？',why:'現居への満足度と引っ越す必要性を切り分ける',c:['特に不満はない','広さ・間取り','通勤・立地','費用','将来の暮らし'],next:'trigger'},
 {id:'trigger',a:'時期',q:'今回、住まい探しを始めたきっかけは何でしたか？',why:'ご本人の動機と周囲からの勧めを区別する',c:['現居の不満','結婚・出産など','周囲から勧められた','資産形成・家賃がもったいない','なんとなく'],next:'authority'},
 {id:'selfmot',a:'時期',q:'周りの方のお話とは別に、ご自身では購入をどう感じていますか？',why:'借り物の動機と本人の希望を分ける',c:['ぜひ買いたい','条件が合えば買いたい','まだ迷っている','必要性を感じない'],next:'now'},
-{id:'rentvalue',a:'予算',q:'今の住居費と、会社の家賃補助・手当はどの程度ありますか？',why:'現在の実質負担と購入後の負担差を把握する',c:['家賃補助あり','家賃補助なし','よく分からない'],next:'trigger'},
+{id:'rentvalue',a:'予算',q:'現在の住居費は月々いくらですか？ 家賃補助がある場合は、補助額も教えてください。',why:'現在の実質負担と購入後の負担差を把握する',c:['家賃補助あり','家賃補助なし','よく分からない'],next:'trigger'},
 {id:'authority',a:'時期',q:'今回のお住まい探しは、どなたと、どのように相談しながら進めていきたいですか？',why:'購入の決め方や相談したい相手を自然に確認する。単独で判断する方も想定する',c:['自分で判断する','パートナー・家族と相談する','親族などにも相談する','まだ決めていない'],next:'path'},
-{id:'path',a:'商品',q:'これまでどのような住まいを見て、何が合わないと感じましたか？',why:'検討履歴と比較の判断基準を確認する',c:['価格が合わない','広さ・間取りが合わない','エリアが合わない','まだ見ていない','決め手がない'],next:'visit'},
+{id:'path',a:'商品',q:'これまでに見学された住まいはありますか？ あれば、印象に残った点を教えてください。',why:'検討履歴と比較の判断基準を確認する',c:['価格が合わない','広さ・間取りが合わない','エリアが合わない','まだ見ていない','決め手がない'],next:'visit'},
 {id:'visit',a:'商品',q:'今回この物件に来られたのは、何を期待されていたからですか？',why:'来場目的と期待する解決を明確にする',c:['価格','広さ・間取り','駅距離・立地','新築・設備','比較のため'],next:'area'},
 {id:'area',a:'エリア',q:'どのエリアを希望されていますか？',why:'希望地域をまず本人の言葉で確認する',c:['北摂','大阪市内','通勤先周辺','複数エリアで比較','まだ決まっていない'],next:'areawhy'},
 {id:'areawhy',a:'エリア',q:'そのエリアを希望する理由は何でしょうか？',why:'地域名ではなく重視する価値を知る',c:['通勤利便性','実家・家族との距離','学校・子育て','街の雰囲気・安心感','周囲から勧められた','特に理由はない'],next:'areatrade'},
@@ -163,7 +163,7 @@ const BANK=[
 {id:'budgettrade',a:'予算',q:'希望にぴったり合う住まいなら、予算の上乗せは検討できますか？',why:'価格の上限と価値判断を切り分ける',c:['上乗せできる','条件次第','上乗せできない','判断できない'],next:'budgetrisk'},
 {id:'budgetrisk',a:'予算',q:'購入後のお金について、特に心配なことは何ですか？',why:'価格への抵抗の具体的な原因を知る',c:['毎月の支払い','教育費・将来支出','手元資金が減る','金利・ローン','特に不安はない'],next:'product'},
 {id:'product',a:'商品',q:'新築と中古について、今はどのように考えていますか？',why:'商品種別の比較状況を確認する',c:['新築がいい','中古がいい','どちらも検討','まだ考えていない'],next:'productwhy'},
-{id:'productwhy',a:'商品',q:'新築と中古で迷うとしたら、どんな点が気になりますか？',why:'商品選択の評価軸を明確にする',c:['価格','築年数・設備','管理・修繕','立地・広さ','資産性','まだ分からない'],next:'layout'},
+{id:'productwhy',a:'商品',q:'新築・中古について、今のお考えになった理由を教えていただけますか？',why:'商品選択の評価軸を明確にする',c:['価格','築年数・設備','管理・修繕','立地・広さ','資産性','まだ分からない'],next:'layout'},
 {id:'layout',a:'商品',q:'今の暮らしと今後の暮らしを考えると、どんな間取り・広さが必要ですか？',why:'必要な空間を生活行動に結びつける',c:['仕事部屋が必要','子ども部屋が必要','収納を増やしたい','広いLDKがほしい','まだ具体化していない'],next:'producttrade'},
 {id:'producttrade',a:'商品',q:'広さ・階数・駅距離・価格のうち、何を優先し、何なら調整できそうですか？',why:'物件選択の優先順位と譲歩可能性を確認する',c:['広さ優先','階数優先','駅距離優先','価格優先','決められない'],next:'timing'},
 {id:'timing',a:'時期',q:'いつまでに引っ越せると理想的ですか？',why:'希望時期と期限の理由を確認する',c:['半年以内','1年以内','2年以上先','期限はない'],next:'timingwhy'},
@@ -180,7 +180,18 @@ const byId=Object.fromEntries(BANK.map(x=>[x.id,x]));const axes=['時期','エ�
 const $=id=>document.getElementById(id);const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function entry(id){return s.entries.find(e=>e.id===id)}function answered(id){return !!entry(id)}function has(t){return s.entries.some(e=>(e.text+' '+e.choice).includes(t))}function chosen(id,v){return (entry(id)?.choice||'').includes(v)}
 function branch(qid){if(qid==='trigger'&&(chosen('trigger','周囲')||chosen('trigger','なんとなく')))return 'selfmot';if(qid==='trigger')return 'now';if(qid==='now'&&chosen('now','特に不満はない'))return 'rentvalue';if(qid==='now')return 'authority';if(qid==='areawhy'&&(chosen('areawhy','周囲')||chosen('areawhy','特に理由はない')))return 'areatrade';if(qid==='budgetwhy'&&(chosen('budgetwhy','FP')||chosen('budgetwhy','将来')))return 'fp';if(qid==='producttrade'&&(has('階数')||has('眺望'))&&!answered('floor'))return 'floor';if(qid==='early'&&(chosen('early','まだ買えない')||chosen('early','分からない')))return 'barrier';if(qid==='barrier'&&chosen('barrier','家族'))return 'family';if(qid==='decision'&&has('比較')&&!answered('comparison'))return 'comparison';return byId[qid]?.next||null}
-function nextQuestion(from){
+
+const FLOW_GROUPS=[['trigger','now','origin','selfmot'],['path','visit','comparison'],['area','areawhy','areacore','areatrade'],['product','productwhy','layout','floor'],['rentvalue','budget','budgetwhy','budgetrisk','fp'],['timing','timingwhy','early','barrier','authority','family'],['producttrade','budgettrade','decision']];
+const PROBE_PHASE={currentok:0,outsider:0,areareason:2,areaflex:2,hospital:2,newused:3,workroom:3,floor:3,office:3,subsidy:4,rentcompare:4,pricebasis:4,timing:5,unknown:5,pricetrade:6};
+function flowPhase(id){if(!id)return 7;if(id.startsWith('probe:'))return PROBE_PHASE[id.slice(6)]??6;if(id.startsWith('depth:spin_')){const t=SPIN_TOPICS.find(t=>id.startsWith('depth:spin_'+t.id+'_'));return {エリア:2,商品:3,予算:4,時期:5}[t?.a]??6}if(id.startsWith('depth:')){const r=DEPTH_BY_ID[id.slice(6)];return r?.id==='asset_reason'?0:({エリア:2,商品:3,予算:4,時期:5}[r?.a]??6)}return FLOW_GROUPS.findIndex(g=>g.includes(id))}
+function speech(){return (s.entries||[]).map(responseText).join(' ')}
+function floorWanted(){return (s.entries||[]).some(e=>{const w=responseText(e);return /(?:[0-9]+階|高層階|低層階|階数|眺望|日当たり|採光)/.test(w)&&!/こだわらない|希望なし|気にしない|何階でも|問わない/.test(w)})}
+function bothTypes(){const w=responseText(entry('product'));return /どちらも検討|両方|新築も中古|中古も新築/.test(w)&&!/中古は検討しない|新築のみ|中古のみ/.test(w)}
+function flowAllowed(id){if(!shouldAskQuestion(id))return false;const w=speech();if(id==='selfmot')return /周囲|勧め|すすめ|なんとなく|親に/.test(responseText(entry('trigger')));if(id==='floor')return floorWanted();if(id==='comparison')return !!entry('path')&&!/まだ見ていない|初めて|見学していない/.test(responseText(entry('path')))&&/比較|見学した|見てきた|他物件/.test(responseText(entry('path')));if(id==='fp')return /FP|資金相談|資金計算/.test(w);if(id==='family')return !answered('authority')&&/家族|パートナー|親/.test(responseText(entry('barrier')));if(id==='areawhy')return !/まだ決まっていない|未定|決まっていない/.test(responseText(entry('area')));if(id==='timingwhy')return !/未定|決まっていない|特にない/.test(responseText(entry('timing')));return true}
+function orderedNext(from){const start=Math.max(0,flowPhase(from));for(let phase=start;phase<FLOW_GROUPS.length;phase++){const base=FLOW_GROUPS[phase].find(id=>!answered(id)&&!s.skipped.includes(id)&&flowAllowed(id));const depth=DEPTH_RULES.find(r=>flowPhase('depth:'+r.id)===phase&&depthEligible(r));const spin=spinNext(phase);const pending=(s.entries||[]).flatMap(detectProbes).find(p=>PROBE_PHASE[p.id]===phase&&!answered('probe:'+p.id)&&!s.skipped.includes('probe:'+p.id)&&!s.probeHistory?.includes(p.id)&&probeAllowed(p.id)&&(p.id!=='floor'||floorWanted())&&(p.id!=='newused'||bothTypes()));if(base)return base;if(spin)return 'depth:'+spin;if(depth)return 'depth:'+depth.id;if(pending)return 'probe:'+pending.id}return null}
+
+function nextQuestion(from){return orderedNext(from);}
+function legacyNextQuestion(from){
  const seen=new Set();let id=branch(from);
  while(id){
   if(seen.has(id)){id=null;break}seen.add(id);
@@ -206,9 +217,9 @@ const probes={
  areareason:{a:'エリア',q:'そのエリアのどんな点が、ご自身の暮らしに合っていると感じますか？',why:'地名ではなく具体的な判断基準を確認する',c:['通勤','実家・家族','街の環境','子育て','価格','特に理由なし']},
  pricebasis:{a:'予算',q:'その月額の上限は、今の支払いを基準にしていますか？ それとも家計全体から考えた安心できる金額ですか？',why:'希望予算の根拠を明らかにする',c:['現在の家賃','家計・貯蓄','FP相談','なんとなく']},
  pricetrade:{a:'予算',q:'ご希望エリアで探すと予算内では広さを調整する必要があり、エリアを広げれば希望の広さを確保できるとしたら、どちらが近いですか？',why:'希望条件が両立しない場合に、調整できる条件と譲れない条件を確認する',c:['希望エリアを優先して広さを調整','広さを優先してエリアを広げる','エリアと広さを優先して予算を見直す','条件に合う物件を待つ','まだ判断できない']},
- newused:{a:'商品',q:'新築と中古で迷われるとしたら、価格差・設備・管理状態・将来の売却のうち、何が一番判断しにくいですか？',why:'商品選択を止めている具体的な比較軸を確認する',c:['価格差','設備・築年数','管理・修繕','資産性','まだ分からない']},
+ newused:{a:'商品',q:'新築と中古を比較する際、どのような違いを重視されていますか？',why:'商品選択を止めている具体的な比較軸を確認する',c:['価格差','設備・築年数','管理・修繕','資産性','まだ分からない']},
  workroom:{a:'商品',q:'在宅勤務のスペースは、個室が必須でしょうか？ デスクの大きさや週何日の利用かも含めて教えていただけますか？',why:'必要な部屋数を生活行動と家具寸法で具体化する',c:['独立した個室が必要','LDKの一角でも可','広さ次第','まだ未定']},
- floor:{a:'商品',q:'3階以上という希望は、眺望・採光・防犯・周囲の視線など、どの理由が一番大きいですか？',why:'階数そのものが必須か、代替できる価値かを確認する',c:['眺望','日当たり','防犯・視線','なんとなく','絶対条件']},
+ floor:{a:'商品',q:'階数や眺望について、希望される条件があれば、その理由も教えていただけますか？',why:'階数そのものが必須か、代替できる価値かを確認する',c:['眺望','日当たり','防犯・視線','なんとなく','絶対条件']},
  office:{a:'商品',q:'販売事務所として使われていた点は、使用感・傷や汚れ・新築らしさのどこが気になりますか？',why:'事務所使用への抵抗の具体的な中身を確認する',c:['傷や使用感','新築らしさ','心理的に抵抗','条件確認で判断','気にならない']},
  hospital:{a:'エリア',q:'病院が近い点は、救急車の音・人の出入り・跡地の経緯など、どの点が気になっていますか？',why:'立地懸念の内容を決めつけず特定する',c:['救急車の音','人の出入り','跡地の経緯','なんとなく不安','特に気にならない']},
  timing:{a:'時期',q:'希望時期より前に条件に合う住まいが見つかったら、今決めることに何か不安は残りますか？',why:'希望引越時期と購入判断の障壁を切り分ける',c:['資金の準備','家族の合意','比較が足りない','特に不安はない','まだ決められない']},
@@ -263,7 +274,7 @@ function topicCovered(id){
 }
 function shouldAskQuestion(id){
  if(!id)return false;
- if(subsidyState()==='none'&&['probe:subsidy','probe:rentcompare','rentvalue'].includes(id))return false;
+ if(subsidyState()==='none'&&['probe:subsidy','probe:rentcompare'].includes(id))return false;
  if(topicCovered(id))return false;
  return true;
 }
@@ -302,12 +313,13 @@ function probeAllowed(id){
  ];
  function spinQuestion(id){const [key,stage]=id.split(':');const t=SPIN_TOPICS.find(x=>x.id===key);if(!t||!['I','N'].includes(stage))return null;return {id:'depth:spin_'+key+'_'+stage,a:t.a,q:stage==='I'?t.iq:t.nq,why:'SPIN '+stage+'｜'+t.name+'：'+(stage==='I'?'課題の影響を確認':'解決する価値を確認'),c:stage==='I'?t.ic:t.nc}}
  function spinId(t,stage){return 'spin_'+t.id+'_'+stage}
- function spinNext(){
+ function spinNext(phase){
   const entries=s.entries||[];
   const latest=entries.at(-1);
   if(!latest)return null;
   const w=responseText(latest);
   for(const t of SPIN_TOPICS){
+   if(phase!==undefined&&flowPhase('depth:spin_'+t.id+'_I')!==phase)continue;
    const i=spinId(t,'I'),n=spinId(t,'N');
    const related=entries.filter(e=>!String(e.id).startsWith('depth:spin_')&&t.p.test(responseText(e))&&!/(?:不満|問題|負担|不安|支障|心配).{0,5}(?:ない|なし|ありません)|狭くない|遠くない/.test(responseText(e)));
    if(!related.length)continue;
@@ -317,7 +329,7 @@ function probeAllowed(id){
    const same=related.map(responseText).join(' ');
    if(t.n.test(same))continue;
    if(latest.id==='depth:'+i){if(iw)return n;continue}
-   if(!related.includes(latest))continue;
+   if(phase===undefined&&!related.includes(latest))continue;
    if(t.i.test(same))return n;
    if(!depthSeen(i))return i;
   }
@@ -357,7 +369,7 @@ function suggest(){let out=[];if(chosen('trigger','周囲')&&!answered('selfmot'
 function saveLocal(){try{localStorage.setItem(STORAGE,JSON.stringify(s))}catch(e){console.warn('保存領域を利用できません:',e)}}function render(){const q=questionNow();$('client').value=s.client;$('memo').value=s.memo;$('axes').innerHTML=axes.map(a=>`<div class="axis"><div class="axishead"><span>${a}</span><strong>${score(a)}%</strong></div><div class="bar"><div class="fill" style="width:${score(a)}%"></div></div></div>`).join('');$('priority').innerHTML=`<strong>${lowest()}</strong><div class="muted">確認済み ${checks[lowest()].filter(answered).length} / ${checks[lowest()].length} 項目</div>`;$('count').textContent=`記録 ${s.entries.length} 件 / 全 ${BANK.length} 質問`;$('axisTag').textContent=q?q.a:'完了';$('stepLabel').textContent=`回答済み ${s.entries.length} 問｜基本項目 残り ${coverageStatus().remaining} 件`;$('question').textContent=q?q.q:'基本質問は完了しました。レポートを確認できます。';$('why').textContent=q?'質問の狙い：'+q.why:'';$('choices').innerHTML=q?q.c.map((v,i)=>`<label class="choice"><input type="radio" name="choice" value="${esc(v)}">${esc(v)}</label>`).join(''):'';$('answer').value='';$('contextPanel').innerHTML=probeInsight();$('next').disabled=!q;$('skip').disabled=!q;$('timeline').innerHTML=s.entries.length?s.entries.map((e,i)=>`<div class="event"><span class="muted">${i+1}｜${esc((byId[e.id]||(e.id?.startsWith('depth:')?depthQuestion(e.id.slice(6)):null)||probes[e.id?.slice(6)]||currentCustomById(e.id))?.a||'')}</span><strong>${esc((byId[e.id]||(e.id?.startsWith('depth:')?depthQuestion(e.id.slice(6)):null)||probes[e.id?.slice(6)]||currentCustomById(e.id))?.q||'')}</strong><p>${esc(e.choice)}${e.text?'\n'+esc(e.text):''}</p><button class="smallbtn" data-edit="${esc(e.id)}">修正</button></div>`).join(''):'<p class="muted">回答を記録すると、ここに時系列で蓄積されます。</p>';$('insight').innerHTML=(suggest().length?suggest():['現時点では、各軸の判断基準を順に確認中です。']).map(x=>`<p>・${esc(x)}</p>`).join('');let candidates=BANK.filter(x=>!answered(x.id)&&!s.skipped.includes(x.id)&&x.id!==s.current).sort((a,b)=>score(a.a)-score(b.a)).slice(0,5);$('candidates').innerHTML=candidates.map(x=>`<button class="smallbtn" data-jump="${x.id}">${esc(x.a)}｜${esc(x.q.slice(0,22))}…</button>`).join('');saveLocal()}
 function updateBant(){const el=document.getElementById('bantStatus');if(!el)return;const sets=[['B｜予算',['budget','budgetwhy','budgetrisk']],['A｜意思決定',['authority','family']],['N｜ニーズ',['trigger','now','layout','areawhy']],['T｜時期',['timing','timingwhy','early']]];el.innerHTML=sets.map(([name,ids])=>{const n=ids.filter(answered).length;return '<div style="margin:8px 0"><strong>'+name+'</strong><div class="muted">'+n+' / '+ids.length+' 項目を確認'+(n===0?'（未確認）':'')+'</div><div class="bar"><div class="fill" style="width:'+(n/ids.length*100)+'%"></div></div></div>'}).join('')}
 const bantOldRender=render;render=function(){bantOldRender();updateBant();const d=document.getElementById('whyDetails');if(d)d.open=false};
-function goNext(skip=false){let q=questionNow();if(!q)return;const choice=document.querySelector('input[name="choice"]:checked')?.value||'';const text=$('answer').value.trim();if(!skip&&!choice&&!text){$('warning').textContent='選択肢か自由入力のいずれかを記録してください。';return}$('warning').textContent='';if(skip){if(!s.skipped.includes(q.id))s.skipped.push(q.id)}else{s.entries=s.entries.filter(e=>e.id!==q.id);s.entries.push({id:q.id,choice,text,at:new Date().toISOString()})}s.visited.push(q.id);if(q.id.startsWith('depth:')){const spin=!skip&&q.id.startsWith('depth:spin_')?spinNext():null;if(spin){s.current='depth:'+spin}else{s.current=resumeQuestion();s.returnTo=null;}}else if(q.id.startsWith('probe:')){s.probeHistory=s.probeHistory||[];s.probeHistory.push(q.id.slice(6));s.pendingProbes=(s.pendingProbes||[]).filter(x=>x.id!==q.id.slice(6));s.current=resumeQuestion();s.returnTo=null;}else{if(!skip)enqueueProbes({choice,text});const candidate=nextQuestion(q.id);const depth=nextDepth();if(depth){s.returnTo=candidate;s.current='depth:'+depth.id}else if(activeProbe()){s.returnTo=candidate;s.current='probe:'+activeProbe().id}else{s.current=candidate}}render()}
+function goNext(skip=false){let q=questionNow();if(!q)return;const choice=document.querySelector('input[name="choice"]:checked')?.value||'';const text=$('answer').value.trim();if(!skip&&!choice&&!text){$('warning').textContent='選択肢か自由入力のいずれかを記録してください。';return}$('warning').textContent='';if(skip){if(!s.skipped.includes(q.id))s.skipped.push(q.id)}else{s.entries=s.entries.filter(e=>e.id!==q.id);s.entries.push({id:q.id,choice,text,at:new Date().toISOString()})}s.visited.push(q.id);if(q.id.startsWith('probe:')){s.probeHistory=s.probeHistory||[];s.probeHistory.push(q.id.slice(6));}s.pendingProbes=[];s.returnTo=null;s.current=orderedNext(q.id);render()}
 $('next').onclick=()=>goNext(false);$('skip').onclick=()=>goNext(true);$('back').onclick=()=>{let id=s.visited.pop();if(!id)return;s.entries=s.entries.filter(e=>e.id!==id);s.skipped=s.skipped.filter(x=>x!==id);s.current=id;render()};$('client').oninput=e=>{s.client=e.target.value;saveLocal()};$('memo').oninput=e=>{s.memo=e.target.value;saveLocal()};$('timeline').onclick=e=>{const id=e.target.dataset.edit;if(id){s.current=id;render();const old=entry(id);if(old){$('answer').value=old.text;const radio=[...document.querySelectorAll('input[name="choice"]')].find(x=>x.value===old.choice);if(radio)radio.checked=true}}};$('candidates').onclick=e=>{const id=e.target.dataset.jump;if(id){s.returnTo=null;s.current=id;render()}};
 $('save').onclick=()=>{saveLocal();alert('このブラウザに保存しました。')};$('load').onclick=()=>{try{const v=JSON.parse(localStorage.getItem(STORAGE));if(v){s=v;render();alert('保存内容を読み込みました。')}else alert('保存データがありません。')}catch(e){alert('保存データを読み込めませんでした。')}};$('reset').onclick=()=>{if(confirm('新しい商談を開始しますか？ 現在の記録は消去されます。必要なら先にJSONで保存してください。')){s={client:'',memo:'',entries:[],current:'trigger',skipped:[],manual:[],visited:[],pendingProbes:[],probeHistory:[],returnTo:null};render()}};
 function makeReport(){const missing=axes.map(a=>({a,ids:checks[a].filter(x=>!answered(x))}));let rows=axes.map(a=>`<tr><th>${a}</th><td>${score(a)}%</td><td>${checks[a].filter(answered).map(id=>esc(byId[id].q)).join(' / ')||'未確認'}</td><td>${checks[a].filter(id=>!answered(id)).slice(0,3).map(id=>esc(byId[id].q)).join(' / ')||'基本項目確認済み'}</td></tr>`).join('');$('reportBody').innerHTML=`<p><strong>${esc('アンケート番号管理')}</strong>　${esc(s.memo)}　｜回答 ${s.entries.length}件</p><p class="muted">スコアは質問の回答充足度を20%刻みで表示。購入意思や成約確率を示しません。</p><table><thead><tr><th>軸</th><th>整理度</th><th>確認した質問</th><th>次に確認したい質問</th></tr></thead><tbody>${rows}</tbody></table><h3>会話から考えられる仮説（要検証）</h3>${(suggest().length?suggest():['未確認の軸を優先して深掘りする']).map(x=>`<p>・${esc(x)}</p>`).join('')}<h3>次回の進め方</h3><p>まず「${lowest()}」について判断基準を確認し、本人の言葉で条件が整理できた段階で提案につなげる。提案や次回約束を急がない。</p><h3>発言記録</h3>${s.entries.map(e=>`<p><strong>[${esc((byId[e.id]||probes[e.id.slice(6)]||currentCustomById(e.id)).a)}] ${esc((byId[e.id]||probes[e.id.slice(6)]||currentCustomById(e.id)).q)}</strong><br>${esc(e.choice)} ${esc(e.text)}</p>`).join('')}`;$('report').classList.remove('hidden');$('report').scrollIntoView({behavior:'smooth'})}
